@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>asiatifood | Tienda de Comida Asiática</title>
+    <style>
+        /* --- VARIABLES DE DISEÑO (Tonos Neutros y Elegantes) --- */
+        :root {
+            --color-primario: #111111;     /* Negro absoluto sofisticado */
+            --color-fondo: #fcfbfa;        /* Blanco lino / Marfil suave */
+            --color-tarjeta: #ffffff;      /* Blanco puro para destacar elementos */
+            --color-acento: #9c8263;       /* Bronce / Taupe elegante */
+            --color-mutado: #666666;       /* Gris ceniza para textos secundarios */
+            --color-borde: #f0eee9;        /* Gris piedra muy suave para separadores */
+            
+            --fuente-titulos: 'Playfair Display', Georgia, serif;
+            --fuente-cuerpo: 'Montserrat', system-ui, -apple-system, sans-serif;
+        }
+
+        /* --- RESET GENERAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--fuente-cuerpo);
+            background-color: var(--color-fondo);
+            color: var(--color-primario);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--color-tarjeta);
+            text-align: center;
+            padding: 2.5rem 1rem 1.5rem;
+            border-bottom: 1px solid var(--color-borde);
+        }
+
+        header h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 3rem;
+            font-weight: 400;
+            letter-spacing: 6px;
+            text-transform: lowercase; /* Estética minimalista moderna */
+        }
+
+        /* --- NAVEGACIÓN (<nav>) --- */
+        nav {
+            background-color: var(--color-tarjeta);
+            border-bottom: 1px solid var(--color-borde);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.01);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1.2rem;
+            gap: 3rem;
+        }
+
+        nav a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            color: var(--color-mutado);
+        }
+
+        nav a:hover {
+            color: var(--color-acento);
+        }
+
+        /* --- CONTENIDO PRINCIPAL (<main>) --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3.5rem 1.5rem;
+        }
+
+        /* Sección de Bienvenida */
+        .bienvenida {
+            text-align: center;
+            padding: 5rem 2rem;
+            background-color: var(--color-borde);
+            margin-bottom: 4.5rem;
+            border-radius: 4px;
+        }
+
+        .bienvenida h2 {
+            font-family: var(--fuente-titulos);
+            font-size: 2.6rem;
+            font-weight: 400;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        .bienvenida p {
+            font-size: 1.1rem;
+            color: var(--color-mutado);
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Sección de Productos */
+        .productos-seccion h3 {
+            font-family: var(--fuente-titulos);
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 400;
+        }
+
+        /* Cuadrícula de Productos (CSS Grid Responsivo) */
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        /* Tarjeta de Producto (<article>) */
+        .producto-card {
+            background-color: var(--color-tarjeta);
+            border: 1px solid var(--color-borde);
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+
+        .producto-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 30px rgba(17, 17, 17, 0.04);
+        }
+
+        /* Marcadores de posición de imagen (CSS Puro) */
+        .producto-imagen-wrapper {
+            width: 100%;
+            height: 340px;
+            overflow: hidden;
+        }
+
+        .producto-imagen {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-mutado);
+            font-weight: 500;
+        }
+
+        /* Gradientes neutros simulando fotografía gastronómica editorial */
+        .img-neutra-1 { background: linear-gradient(135deg, #eadecc 0%, #c3b4a2 100%); }
+        .img-neutra-2 { background: linear-gradient(135deg, #e6dad1 0%, #cbbdaf 100%); }
+        .img-neutra-3 { background: linear-gradient(135deg, #e3e3e3 0%, #c8c8c8 100%); }
+
+        /* Detalles del Producto */
+        .producto-info {
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .producto-info h4 {
+            font-size: 1.15rem;
+            font-weight: 400;
+            margin-bottom: 0.6rem;
+            letter-spacing: 0.5px;
+        }
+
+        .producto-precio {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--color-acento);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Botón elegante */
+        .btn-ordenar {
+            margin-top: auto;
+            background-color: var(--color-primario);
+            color: var(--color-tarjeta);
+            padding: 0.9rem;
+            border: none;
+            font-family: var(--fuente-cuerpo);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-ordenar:hover {
+            background-color: var(--color-acento);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--color-primario);
+            color: var(--color-tarjeta);
+            text-align: center;
+            padding: 5rem 1.5rem 4rem;
+            margin-top: 6rem;
+        }
+
+        .footer-redes {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .footer-redes a {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #999999;
+        }
+
+        .footer-redes a:hover {
+            color: var(--color-tarjeta);
+        }
+
+        footer p {
+            font-size: 0.8rem;
+            color: #555555;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- MEDIA QUERIES (Responsividad) --- */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.4rem;
+                letter-spacing: 4px;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.2rem;
+                padding: 1rem;
+            }
+
+            .bienvenida {
+                padding: 3.5rem 1.2rem;
+                margin-bottom: 3rem;
+            }
+
+            .bienvenida h2 {
+                font-size: 1.9rem;
+            }
+
+            .productos-grid {
+                gap: 2rem;
+            }
+
+            .producto-imagen-wrapper {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>asiatifood</h1>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#categorias">Categorías</a></li>
+            <li><a href="#ofertas">Ofertas</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        
+        <section class="bienvenida" id="inicio">
+            <h2>Alta Cocina Ancestral</h2>
+            <p>Una cuidada selección de sabores tradicionales de Asia, reinterpretados bajo una estética contemporánea, minimalista y sofisticada.</p>
+        </section>
+
+        <section class="productos-seccion" id="categorias">
+            <h3>Nuestras Creaciones</h3>
+            
+            <div class="productos-grid">
+                
+                <article class="producto-card">
+                    <div class="producto-imagen-wrapper">
+                        <div class="producto-imagen img-neutra-1">Premium Shoyu Ramen</div>
+                    </div>
+                    <div class="producto-info">
+                        <h4>Shoyu Ramen Artesanal</h4>
+                        <p class="producto-precio">$18.50</p>
+                        <button class="btn-ordenar">Ordenar ahora</button>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen-wrapper">
+                        <div class="producto-imagen img-neutra-2">Chef's Sushi Selection</div>
+                    </div>
+                    <div class="producto-info">
+                        <h4>Omakase Nigiri Combo</h4>
+                        <p class="producto-precio">$32.00</p>
+                        <button class="btn-ordenar">Ordenar ahora</button>
+                    </div>
+                </article>
+
+                <article class="producto-card">
+                    <div class="producto-imagen-wrapper">
+                        <div class="producto-imagen img-neutra-3">Steamed Dim Sum Trio</div>
+                    </div>
+                    <div class="producto-info">
+                        <h4>Variedad de Dim Sum Premium</h4>
+                        <p class="producto-precio">$14.00</p>
+                        <button class="btn-ordenar">Ordenar ahora</button>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-redes" id="contacto">
+            <a href="#instagram" target="_blank" rel="noopener">Instagram</a>
+            <a href="#pinterest" target="_blank" rel="noopener">Pinterest</a>
+            <a href="#facebook" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <p>&copy; 2026 asiatifood. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
